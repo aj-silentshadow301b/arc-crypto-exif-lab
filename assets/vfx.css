@@ -40,3 +40,21 @@ html[data-effects=on] .result.correct{animation:capture-glow 1.4s ease-out both}
 @media(max-width:800px){.topbar{gap:16px}.effects-toggle{margin-left:auto;width:auto}.signal-map::before{width:220px;height:220px}html[data-effects=on] body::before{animation:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}.will-reveal{opacity:1!important;translate:none!important}.card,.card .glyph,nav a::after{transition:none!important;transform:none!important}}
 html[data-effects=off] .will-reveal{opacity:1;translate:none}html[data-effects=off] .card,html[data-effects=off] .card .glyph,html[data-effects=off] nav a::after{transition:none}html[data-effects=off] .card:hover,html[data-effects=off] .card:hover .glyph{transform:none}
+
+/* Decorative technology layer stays behind the interface and never receives input. */
+.cyber-backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;user-select:none;contain:strict}
+.cyber-circuit{position:absolute;inset:0;width:100%;height:100%;opacity:.48;mask-image:linear-gradient(90deg,#000,#000a 20%,#0002 36%,#0001 64%,#000a 80%,#000)}
+.cyber-horizon{position:absolute;left:-30%;right:-30%;bottom:-36%;height:65%;background-image:linear-gradient(#8f49c82b 1px,transparent 1px),linear-gradient(90deg,#8f49c82b 1px,transparent 1px);background-size:64px 64px;transform:perspective(460px) rotateX(58deg);transform-origin:center top;mask-image:linear-gradient(transparent,#0008 35%,#000);opacity:.5}
+.cyber-packets{stroke-dasharray:10 470;stroke-dashoffset:120;opacity:.65}.cyber-packets path:nth-child(even){stroke:#b789ff;stroke-dashoffset:320}
+.cyber-nodes{opacity:.55}.cyber-nodes circle:nth-child(2n){fill:#c28aff}
+.cyber-data{position:absolute;font:10px/2.1 ui-monospace,monospace;letter-spacing:4px;color:#b5ff39;opacity:.17;text-shadow:0 0 12px #b5ff3955;white-space:nowrap}
+.cyber-data-left{left:2.5%;top:30%}.cyber-data-right{right:2.5%;top:64%;color:#c99aff}
+html[data-effects=on] .cyber-packets path{animation:cyber-flow 14s linear infinite}
+html[data-effects=on] .cyber-packets path:nth-child(2n){animation-duration:18s;animation-direction:reverse}
+html[data-effects=on] .cyber-nodes{animation:cyber-node-glow 7s ease-in-out infinite alternate}
+html[data-effects=on] .cyber-data{animation:cyber-data-drift 18s ease-in-out infinite alternate}
+html[data-effects=on] .cyber-data-right{animation-delay:-9s}
+@keyframes cyber-flow{to{stroke-dashoffset:-840}}
+@keyframes cyber-node-glow{from{opacity:.3}to{opacity:.8}}
+@keyframes cyber-data-drift{from{transform:translateY(-18px);opacity:.1}to{transform:translateY(24px);opacity:.2}}
+@media(max-width:800px){.cyber-circuit{opacity:.36}.cyber-data{display:none}.cyber-horizon{opacity:.3;background-size:48px 48px}}
