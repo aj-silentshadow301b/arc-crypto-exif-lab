@@ -1,26 +1,12 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const toggle = document.querySelector('.effects-toggle');
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let enabled = !preference.matches;
-  try { enabled = enabled && localStorage.getItem('cryptarc-effects') !== 'off'; } catch {}
   const sync = () => {
-    root.dataset.effects = enabled && !document.hidden && !preference.matches ? 'on' : 'off';
-    if (toggle) {
-      toggle.hidden = false;
-      toggle.disabled = preference.matches;
-      toggle.textContent = preference.matches ? 'Reduced motion' : enabled ? 'Pause effects' : 'Enable effects';
-      toggle.setAttribute('aria-pressed', String(!enabled || preference.matches));
-    }
+    root.dataset.effects = !document.hidden && !preference.matches ? 'on' : 'off';
     if (root.dataset.effects === 'off') document.querySelectorAll('.will-reveal').forEach(el => el.classList.add('revealed'));
   };
   sync();
-  toggle?.addEventListener('click', () => {
-    enabled = !enabled;
-    try { localStorage.setItem('cryptarc-effects', enabled ? 'on' : 'off'); } catch {}
-    sync();
-  });
   preference.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
   if (root.dataset.effects === 'on' && 'IntersectionObserver' in window) {
