@@ -1,14 +1,9 @@
-# Security and safe use
+# Security and training scope
 
-This repository contains a deliberately vulnerable, fictional training site with weak-cryptography and metadata-analysis challenges. It is for authorized learning in a local or isolated lab only.
+CryptArc is a public educational puzzle lab using fictional data. Classical ciphers, a weak demo hash, source comments, and image metadata are intentional puzzle materials, not security controls.
 
-## Scope
+The hosted app accepts bounded flag submissions. It offers no uploads, shell execution, remote URL fetching, accounts, or connections to real systems. Apache denies access to internal helpers. Cloudflare forwards an explicit list of routes. Session cookies are HttpOnly, Secure in production, and SameSite=Lax. Forms use CSRF tokens and a per-session submission throttle.
 
-- Run the app on localhost or inside a disposable VM/network you control.
-- Do not expose it to the public internet or connect it to real accounts, services, personal files, or production data.
-- Use only the included synthetic challenge data. Do not replace it with real passwords, photos, or identifying metadata.
-- The hash, cipher keys, and source comments are puzzle materials, not secrets or security controls.
+Use synthetic data only. Never add real credentials, production data, identifying photos, or personal metadata. Do not target services or accounts outside this lab.
 
-## Reporting
-
-If you find a defect in the training code, open a GitHub issue with a concise description and reproduction steps using only the local lab. Do not include real credentials, personal information, or data from systems outside the lab.
+Source and puzzle assets are public. This is a self-guided lab, not a competitive CTF platform or durable student record system. Progress resets when the server restarts. Report defects in a GitHub issue with a minimal reproduction using fictional data; do not include credentials or personal information.

@@ -1,64 +1,10 @@
-<?php
-// ARC Vulnerable Website Lab -- New Challenges Module
-// Educational use only. Deploy on an isolated VM / localhost only.
-session_start();
-?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>ARC Labs :: Training Site</title>
-<link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<header class="site-header">
-  <h1>ARC Security Training Portal</h1>
-  <p class="tagline">Internal tools &amp; resources -- authorized students only</p>
-</header>
-
-<nav class="site-nav">
-  <a href="index.php">Home</a>
-  <a href="challenges/recon.php">About / Team</a>
-</nav>
-
-<main>
-  <section class="intro">
-    <p>Welcome to the ARC Labs training site. This box contains a set of
-    self-contained cryptography and file-metadata challenges. Each challenge
-    below is independent -- solve them in any order. Flags follow the format
-    <code>FLAG{...}</code>.</p>
-  </section>
-
-  <section class="challenge-grid">
-    <a class="card" href="challenges/caesar_rot.php">
-      <h2>Caesar / ROT Chain</h2>
-      <p>A message was run through two classical ciphers, one after another.</p>
-    </a>
-    <a class="card" href="challenges/vigenere.php">
-      <h2>Vigenère Cipher</h2>
-      <p>A short repeating-key cipher. The key is hiding somewhere on this site.</p>
-    </a>
-    <a class="card" href="challenges/xor.php">
-      <h2>XOR Cipher</h2>
-      <p>A flag has been XOR'd against a short hex key.</p>
-    </a>
-    <a class="card" href="challenges/hash.php">
-      <h2>Hash ID &amp; Cracking</h2>
-      <p>Someone reused a weak password. Identify the hash, then crack it.</p>
-    </a>
-    <a class="card" href="challenges/b64xor.php">
-      <h2>Base64 + XOR Combo</h2>
-      <p>Two layers of encoding were applied. Peel them off in the right order.</p>
-    </a>
-    <a class="card" href="challenges/exif.php">
-      <h2>Image Metadata Hunt</h2>
-      <p>A "team photo" is hiding more than pixels. Inspect it closely.</p>
-    </a>
-  </section>
-</main>
-
-<footer>
-  <p>ARC Labs training environment -- for authorized educational use only.</p>
-</footer>
-</body>
-</html>
+<?php require __DIR__.'/includes/bootstrap.php'; lab_head('The challenge collection','home'); ?>
+<main id="main"><section class="hero"><div><p class="eyebrow">CRYPTOGRAPHY / DIGITAL FORENSICS</p><h1>Every cipher<br>has a <em>way in.</em></h1><p class="lead">Follow the clues. Decode the unexpected. A hands-on playground for curious minds who want to understand what hides in plain sight.</p><div class="hero-actions"><a class="button" href="#challenges">Explore the challenges</a><a class="text-link" href="/challenges/recon.php">New here? Start here</a></div><div class="stats"><span><b>06</b> challenges</span><span><b>02</b> disciplines</span><span><b>∞</b> curiosity</span></div></div><div class="terminal" aria-label="Example lab terminal"><div class="terminal-bar"><i></i><i></i><i></i><span>cryptarc / investigation.log</span></div><div class="terminal-body"><p class="dim"># A little curiosity goes a long way.</p><p><span class="green">analyst@cryptarc</span> <span class="dim">~</span> $ inspect evidence</p><p class="orange">[ encrypted message detected ]</p><p class="dim">&nbsp; cipher &nbsp; : unknown<br>&nbsp; approach : follow the clues<br>&nbsp; goal &nbsp; &nbsp; : capture the flag</p><div class="terminal-output">Your next discovery starts with<br><b>one good question.</b></div></div></div></section>
+<section id="challenges" class="challenge-section"><div class="section-heading"><div><p class="eyebrow">THE CHALLENGE COLLECTION</p><h2>Six puzzles. Your own path.</h2><p>Start anywhere. Each challenge is an independent investigation.</p></div><div class="progress-card"><strong><?= count($_SESSION['solved']) ?> / 6</strong> flags captured<progress value="<?= count($_SESSION['solved']) ?>" max="6" aria-label="Challenges completed"></progress></div></div><div class="challenge-grid">
+<a class="card" href="/challenges/caesar_rot.php"><div class="card-top"><span class="glyph" aria-hidden="true">A↔Z</span><span class="tag <?= isset($_SESSION['solved']['caesar_rot'])?'solved':'' ?>"><?= isset($_SESSION['solved']['caesar_rot'])?'CAPTURED':'OPEN CHALLENGE' ?></span></div><h3>Caesar / ROT Chain</h3><p>Reverse two classical ciphers and uncover the message between the layers.</p><div class="card-meta"><span>CLASSICAL</span><b>10–15 MIN</b></div></a>
+<a class="card" href="/challenges/vigenere.php"><div class="card-top"><span class="glyph" aria-hidden="true">[k]</span><span class="tag <?= isset($_SESSION['solved']['vigenere'])?'solved':'' ?>"><?= isset($_SESSION['solved']['vigenere'])?'CAPTURED':'OPEN CHALLENGE' ?></span></div><h3>Vigenère Cipher</h3><p>Find a hidden key. Follow the clues. Break the repeating-key cipher.</p><div class="card-meta"><span>CLASSICAL</span><b>15–20 MIN</b></div></a>
+<a class="card" href="/challenges/xor.php"><div class="card-top"><span class="glyph" aria-hidden="true">⊕</span><span class="tag <?= isset($_SESSION['solved']['xor'])?'solved':'' ?>"><?= isset($_SESSION['solved']['xor'])?'CAPTURED':'OPEN CHALLENGE' ?></span></div><h3>XOR Cipher</h3><p>Turn hex into bytes and unravel a repeating-key XOR cipher.</p><div class="card-meta"><span>BYTE OPERATIONS</span><b>10–15 MIN</b></div></a>
+<a class="card" href="/challenges/hash.php"><div class="card-top"><span class="glyph" aria-hidden="true">#_</span><span class="tag <?= isset($_SESSION['solved']['hash'])?'solved':'' ?>"><?= isset($_SESSION['solved']['hash'])?'CAPTURED':'OPEN CHALLENGE' ?></span></div><h3>Hash ID &amp; Cracking</h3><p>Identify a mystery hash and recover a fictional password from a wordlist.</p><div class="card-meta"><span>HASH ANALYSIS</span><b>10–15 MIN</b></div></a>
+<a class="card" href="/challenges/b64xor.php"><div class="card-top"><span class="glyph" aria-hidden="true">64</span><span class="tag <?= isset($_SESSION['solved']['b64xor'])?'solved':'' ?>"><?= isset($_SESSION['solved']['b64xor'])?'CAPTURED':'OPEN CHALLENGE' ?></span></div><h3>Base64 + XOR Combo</h3><p>Two layers, one flag. Unwind the encoding in the right order.</p><div class="card-meta"><span>ENCODING</span><b>10–15 MIN</b></div></a>
+<a class="card" href="/challenges/exif.php"><div class="card-top"><span class="glyph" aria-hidden="true">◈</span><span class="tag <?= isset($_SESSION['solved']['exif'])?'solved':'' ?>"><?= isset($_SESSION['solved']['exif'])?'CAPTURED':'OPEN CHALLENGE' ?></span></div><h3>Image Metadata Hunt</h3><p>Look beyond the pixels. Piece together clues hidden inside an image.</p><div class="card-meta"><span>FILE FORENSICS</span><b>15–20 MIN</b></div></a>
+</div><div class="field-note"><div><h3>Your toolkit: curiosity, a browser, and a little persistence.</h3><p>All flags use <code>FLAG{...}</code>. Download the supplied evidence, use your favorite analysis tools, and submit your answer. Hints are available when you need a nudge. Progress lasts for this lab session and can reset when the server restarts.</p></div></div></section></main><?php lab_foot(); ?>

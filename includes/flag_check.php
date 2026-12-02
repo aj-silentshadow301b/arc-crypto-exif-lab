@@ -36,19 +36,46 @@ function arc_check_flag(string $challenge, string $submitted): bool
 function arc_render_flag_form(string $challenge): void
 {
     $result = null;
+    $message = '';
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['flag'])) {
-        $result = arc_check_flag($challenge, $_POST['flag']);
+        $csrf = $_POST['csrf'] ?? '';
+        if (!is_string($csrf) || !hash_equals($_SESSION['csrf'], $csrf)) {
+            $message = 'This form expired. Please submit again.';
+        } elseif (!is_string($_POST['flag']) || strlen($_POST['flag']) > 512) {
+            $message = 'Enter a flag of at most 512 characters.';
+        } else {
+            $now = time();
+            $_SESSION['attempts'] = array_values(array_filter($_SESSION['attempts'] ?? [], fn($t) => $t > $now - 60));
+            if (count($_SESSION['attempts']) >= 30) {
+                $message = 'Take a moment. You can try again in one minute.';
+            } else {
+                $_SESSION['attempts'][] = $now;
+                $result = arc_check_flag($challenge, $_POST['flag']);
+                if ($result) $_SESSION['solved'][$challenge] = true;
+            }
+        }
     }
     ?>
+    <section class="submission" aria-label="Flag submission">
+    <p class="eyebrow">CAPTURE THE FLAG</p>
+    <h2>Found the answer?</h2>
+    <p>Submit your flag below. Flags are case-sensitive.</p>
     <form class="flag-form" method="post">
-        <input type="text" name="flag" placeholder="FLAG{...}" autocomplete="off"
-               value="<?= isset($_POST['flag']) ? htmlspecialchars($_POST['flag']) : '' ?>">
-        <button type="submit">Submit</button>
+        <input type="hidden" name="csrf" value="<?= esc($_SESSION['csrf']) ?>">
+        <label class="sr-only" for="flag">Your flag</label>
+        <input id="flag" type="text" name="flag" placeholder="FLAG{...}" autocomplete="off" spellcheck="false" required maxlength="512"
+               value="<?= isset($_POST['flag']) && is_string($_POST['flag']) ? esc($_POST['flag']) : '' ?>">
+        <button type="submit">Verify flag</button>
     </form>
     <?php if ($result === true): ?>
-        <div class="result correct">Correct! Nice work.</div>
+        <div class="result correct" role="status">Flag captured. Challenge complete!</div>
     <?php elseif ($result === false): ?>
-        <div class="result wrong">Not quite -- keep trying.</div>
+        <div class="result wrong" role="status">Not quite. Check the exact flag and try again.</div>
+    <?php elseif ($message): ?>
+        <div class="result wrong" role="status"><?= esc($message) ?></div>
+    <?php elseif (isset($_SESSION['solved'][$challenge])): ?>
+        <div class="result correct">You've captured this flag.</div>
     <?php endif; ?>
+    </section>
     <?php
 }
