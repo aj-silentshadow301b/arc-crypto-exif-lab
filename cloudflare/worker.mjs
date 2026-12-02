@@ -1,5 +1,5 @@
 const legacyRoutes = {"/challenges/caesar_rot.php": "/challenges/dead-letter.php", "/challenges/vigenere.php": "/challenges/ghost-protocol.php", "/challenges/xor.php": "/challenges/broken-signal.php", "/challenges/hash.php": "/challenges/false-identity.php", "/challenges/b64xor.php": "/challenges/double-blind.php", "/challenges/exif.php": "/challenges/silent-witness.php"};
-const allowed = new Set(['/', '/index.php', '/health.php', ...['dead-letter','ghost-protocol','broken-signal','false-identity','double-blind','silent-witness','recon'].map(n=>`/challenges/${n}.php`), ...['style.css','mark.svg','team_photo.jpg','hash.txt','wordlist.txt','xor_cipher.txt'].map(n=>`/assets/${n}`)]);
+const allowed = new Set(['/', '/index.php', '/health.php', ...['dead-letter','ghost-protocol','broken-signal','false-identity','double-blind','silent-witness','recon'].map(n=>`/challenges/${n}.php`), ...['style.css','vfx.css','effects.js','mark.svg','team_photo.jpg','hash.txt','wordlist.txt','xor_cipher.txt'].map(n=>`/assets/${n}`)]);
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
