@@ -6,14 +6,14 @@ Six independent cryptography and file-metadata investigations with PHP, Cloudfla
 
 ## Challenges
 
-- Caesar / ROT Chain
-- Vigenère Cipher with a source reconnaissance clue
-- Repeating-key XOR
-- Hash identification and a synthetic wordlist
-- Base64 + XOR
-- Image metadata hunt with the original EXIF/XMP evidence
+- Dead Letter
+- Ghost Protocol
+- Broken Signal
+- False Identity
+- Double Blind
+- Silent Witness
 
-Flags use `FLAG{...}` and are checked server-side against SHA-256 digests. The dashboard tracks completed challenges in the current PHP session. Hints are expandable; original evidence downloads are preserved.
+Flags use `FLAG{...}` and are checked server-side. Optional hints explain the techniques. The dashboard tracks completed cases in the current session.
 
 ## Run locally
 
